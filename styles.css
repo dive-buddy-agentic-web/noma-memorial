@@ -98,13 +98,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .btn-large{padding:19px 34px;font-size:1.05rem}
 .btn-arrow{display:inline-block;transition:transform .22s ease}
 .btn:hover .btn-arrow{transform:translateX(3px)}
-a[aria-disabled="true"]{cursor:default}
-.placeholder-link{
+.channel-link{
   display:inline-flex;align-items:center;gap:8px;margin-top:6px;
   font-family:var(--sans);font-weight:500;font-size:.84rem;letter-spacing:.06em;
-  color:var(--sage-deep);text-decoration:none;border-bottom:1px dashed rgba(85,104,79,.45);padding-bottom:3px;
+  color:var(--sage-deep);text-decoration:none;border-bottom:1px solid rgba(85,104,79,.32);padding-bottom:3px;
+  transition:color .2s ease,border-color .2s ease;
 }
-.placeholder-link svg{flex:none;opacity:.85}
+.channel-link:hover{color:#33402F;border-bottom-color:rgba(51,64,47,.6)}
+.channel-link svg{flex:none;opacity:.85}
+.channel-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 26px}
+.channel-links .channel-link{margin-top:0}
 
 /* ------------------------------------------------------------------ Shared type */
 .eyebrow{

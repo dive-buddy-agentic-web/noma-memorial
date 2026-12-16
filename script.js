@@ -21,13 +21,6 @@
     apply();
   });
 
-  /* ---------- Placeholder links (YouTube channel not live yet) ---------- */
-  document.querySelectorAll('[data-placeholder="true"]').forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-    });
-  });
-
   /* ---------- Reveal on scroll ---------- */
   var reveals = document.querySelectorAll(".reveal");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
