@@ -59,4 +59,31 @@
       vio.observe(video);
     }
   }
+
+  /* ---------- Hero moving memory (the same clip, larger) ---------- */
+  var heroVideo = document.querySelector(".hero-video");
+  if (heroVideo) {
+    if (reduce) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.removeAttribute("loop");
+      try { heroVideo.pause(); } catch (e) {}
+    } else {
+      var playHero = function () {
+        var p = heroVideo.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      };
+      playHero();
+      if ("IntersectionObserver" in window) {
+        var hio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              playHero();
+              hio.unobserve(heroVideo);
+            }
+          });
+        }, { threshold: 0.2 });
+        hio.observe(heroVideo);
+      }
+    }
+  }
 })();
